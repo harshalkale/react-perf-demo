@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-slate-900/40 backdrop-blur-xl border border-white/10 rounded-2xl shadow-2xl;
+  }
+}
+
+body {
+  /* Some nice gradient background for a premium feel */
+  background: radial-gradient(circle at 50% -20%, #1e293b, #020617);
+  background-attachment: fixed;
+  color: #f8fafc;
+}
+
+/* ─── CSS Animation Performance Demo ────────────────────────────────────── */
+
+/* GPU-composited animation: only transform changes → no Layout, no Paint */
+@keyframes gpu-slide {
+  from { transform: translateX(0px); }
+  to   { transform: translateX(calc(100% + 4rem)); }
+}
+
+/* CPU-bound animation: margin-left changes → triggers Layout + Paint every frame */
+@keyframes cpu-slide {
+  from { margin-left: 0px; }
+  to   { margin-left: calc(100% - 4rem); }
+}
+
+.animation-track-gpu {
+  animation: gpu-slide 1.2s ease-in-out infinite alternate;
+}
+
+.animation-track-cpu {
+  animation: cpu-slide 1.2s ease-in-out infinite alternate;
+}
+
+/* ─── Thin scrollbar utilities ───────────────────────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar       { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #475569; }
